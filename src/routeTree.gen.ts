@@ -10,33 +10,259 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as NotreApprocheRouteImport } from './routes/notre-approche'
+import { Route as PolitiqueDeConfidentialiteRouteImport } from './routes/politique-de-confidentialite'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnAboutRouteImport } from './routes/en.about'
+import { Route as EnApproachRouteImport } from './routes/en.approach'
+import { Route as EnContactRouteImport } from './routes/en.contact'
+import { Route as EnLegalNoticeRouteImport } from './routes/en.legal-notice'
+import { Route as EnPrivacyPolicyRouteImport } from './routes/en.privacy-policy'
+import { Route as EnServicesRouteImport } from './routes/en.services'
+import { Route as NosLogicielsIndexRouteImport } from './routes/nos-logiciels.index'
+import { Route as NosLogicielsTvaliaRouteImport } from './routes/nos-logiciels.tvalia'
+import { Route as EnProductsIndexRouteImport } from './routes/en.products.index'
+import { Route as EnProductsTvaliaRouteImport } from './routes/en.products.tvalia'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
+  id: '/mentions-legales',
+  path: '/mentions-legales',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotreApprocheRoute = NotreApprocheRouteImport.update({
+  id: '/notre-approche',
+  path: '/notre-approche',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitiqueDeConfidentialiteRoute =
+  PolitiqueDeConfidentialiteRouteImport.update({
+    id: '/politique-de-confidentialite',
+    path: '/politique-de-confidentialite',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/en/about',
+  path: '/en/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnApproachRoute = EnApproachRouteImport.update({
+  id: '/en/approach',
+  path: '/en/approach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnContactRoute = EnContactRouteImport.update({
+  id: '/en/contact',
+  path: '/en/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnLegalNoticeRoute = EnLegalNoticeRouteImport.update({
+  id: '/en/legal-notice',
+  path: '/en/legal-notice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPrivacyPolicyRoute = EnPrivacyPolicyRouteImport.update({
+  id: '/en/privacy-policy',
+  path: '/en/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnServicesRoute = EnServicesRouteImport.update({
+  id: '/en/services',
+  path: '/en/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosLogicielsIndexRoute = NosLogicielsIndexRouteImport.update({
+  id: '/nos-logiciels/',
+  path: '/nos-logiciels/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosLogicielsTvaliaRoute = NosLogicielsTvaliaRouteImport.update({
+  id: '/nos-logiciels/tvalia',
+  path: '/nos-logiciels/tvalia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnProductsIndexRoute = EnProductsIndexRouteImport.update({
+  id: '/en/products/',
+  path: '/en/products/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnProductsTvaliaRoute = EnProductsTvaliaRouteImport.update({
+  id: '/en/products/tvalia',
+  path: '/en/products/tvalia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/contact': typeof ContactRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/notre-approche': typeof NotreApprocheRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/services': typeof ServicesRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/approach': typeof EnApproachRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
+  '/en/privacy-policy': typeof EnPrivacyPolicyRoute
+  '/en/services': typeof EnServicesRoute
+  '/nos-logiciels/tvalia': typeof NosLogicielsTvaliaRoute
+  '/en/': typeof EnIndexRoute
+  '/nos-logiciels/': typeof NosLogicielsIndexRoute
+  '/en/products/tvalia': typeof EnProductsTvaliaRoute
+  '/en/products/': typeof EnProductsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/contact': typeof ContactRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/notre-approche': typeof NotreApprocheRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/services': typeof ServicesRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/approach': typeof EnApproachRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
+  '/en/privacy-policy': typeof EnPrivacyPolicyRoute
+  '/en/services': typeof EnServicesRoute
+  '/nos-logiciels/tvalia': typeof NosLogicielsTvaliaRoute
+  '/en': typeof EnIndexRoute
+  '/nos-logiciels': typeof NosLogicielsIndexRoute
+  '/en/products/tvalia': typeof EnProductsTvaliaRoute
+  '/en/products': typeof EnProductsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/contact': typeof ContactRoute
+  '/mentions-legales': typeof MentionsLegalesRoute
+  '/notre-approche': typeof NotreApprocheRoute
+  '/politique-de-confidentialite': typeof PolitiqueDeConfidentialiteRoute
+  '/services': typeof ServicesRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/approach': typeof EnApproachRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
+  '/en/privacy-policy': typeof EnPrivacyPolicyRoute
+  '/en/services': typeof EnServicesRoute
+  '/nos-logiciels/tvalia': typeof NosLogicielsTvaliaRoute
+  '/en/': typeof EnIndexRoute
+  '/nos-logiciels/': typeof NosLogicielsIndexRoute
+  '/en/products/tvalia': typeof EnProductsTvaliaRoute
+  '/en/products/': typeof EnProductsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/contact'
+    | '/mentions-legales'
+    | '/notre-approche'
+    | '/politique-de-confidentialite'
+    | '/services'
+    | '/en/about'
+    | '/en/approach'
+    | '/en/contact'
+    | '/en/legal-notice'
+    | '/en/privacy-policy'
+    | '/en/services'
+    | '/nos-logiciels/tvalia'
+    | '/en/'
+    | '/nos-logiciels/'
+    | '/en/products/tvalia'
+    | '/en/products/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/contact'
+    | '/mentions-legales'
+    | '/notre-approche'
+    | '/politique-de-confidentialite'
+    | '/services'
+    | '/en/about'
+    | '/en/approach'
+    | '/en/contact'
+    | '/en/legal-notice'
+    | '/en/privacy-policy'
+    | '/en/services'
+    | '/nos-logiciels/tvalia'
+    | '/en'
+    | '/nos-logiciels'
+    | '/en/products/tvalia'
+    | '/en/products'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/contact'
+    | '/mentions-legales'
+    | '/notre-approche'
+    | '/politique-de-confidentialite'
+    | '/services'
+    | '/en/about'
+    | '/en/approach'
+    | '/en/contact'
+    | '/en/legal-notice'
+    | '/en/privacy-policy'
+    | '/en/services'
+    | '/nos-logiciels/tvalia'
+    | '/en/'
+    | '/nos-logiciels/'
+    | '/en/products/tvalia'
+    | '/en/products/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  ContactRoute: typeof ContactRoute
+  MentionsLegalesRoute: typeof MentionsLegalesRoute
+  NotreApprocheRoute: typeof NotreApprocheRoute
+  PolitiqueDeConfidentialiteRoute: typeof PolitiqueDeConfidentialiteRoute
+  ServicesRoute: typeof ServicesRoute
+  EnAboutRoute: typeof EnAboutRoute
+  EnApproachRoute: typeof EnApproachRoute
+  EnContactRoute: typeof EnContactRoute
+  EnLegalNoticeRoute: typeof EnLegalNoticeRoute
+  EnPrivacyPolicyRoute: typeof EnPrivacyPolicyRoute
+  EnServicesRoute: typeof EnServicesRoute
+  NosLogicielsTvaliaRoute: typeof NosLogicielsTvaliaRoute
+  EnIndexRoute: typeof EnIndexRoute
+  NosLogicielsIndexRoute: typeof NosLogicielsIndexRoute
+  EnProductsTvaliaRoute: typeof EnProductsTvaliaRoute
+  EnProductsIndexRoute: typeof EnProductsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +274,147 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mentions-legales': {
+      id: '/mentions-legales'
+      path: '/mentions-legales'
+      fullPath: '/mentions-legales'
+      preLoaderRoute: typeof MentionsLegalesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notre-approche': {
+      id: '/notre-approche'
+      path: '/notre-approche'
+      fullPath: '/notre-approche'
+      preLoaderRoute: typeof NotreApprocheRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politique-de-confidentialite': {
+      id: '/politique-de-confidentialite'
+      path: '/politique-de-confidentialite'
+      fullPath: '/politique-de-confidentialite'
+      preLoaderRoute: typeof PolitiqueDeConfidentialiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/en/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/approach': {
+      id: '/en/approach'
+      path: '/en/approach'
+      fullPath: '/en/approach'
+      preLoaderRoute: typeof EnApproachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/contact': {
+      id: '/en/contact'
+      path: '/en/contact'
+      fullPath: '/en/contact'
+      preLoaderRoute: typeof EnContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/legal-notice': {
+      id: '/en/legal-notice'
+      path: '/en/legal-notice'
+      fullPath: '/en/legal-notice'
+      preLoaderRoute: typeof EnLegalNoticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/privacy-policy': {
+      id: '/en/privacy-policy'
+      path: '/en/privacy-policy'
+      fullPath: '/en/privacy-policy'
+      preLoaderRoute: typeof EnPrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/services': {
+      id: '/en/services'
+      path: '/en/services'
+      fullPath: '/en/services'
+      preLoaderRoute: typeof EnServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nos-logiciels/': {
+      id: '/nos-logiciels/'
+      path: '/nos-logiciels'
+      fullPath: '/nos-logiciels/'
+      preLoaderRoute: typeof NosLogicielsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nos-logiciels/tvalia': {
+      id: '/nos-logiciels/tvalia'
+      path: '/nos-logiciels/tvalia'
+      fullPath: '/nos-logiciels/tvalia'
+      preLoaderRoute: typeof NosLogicielsTvaliaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/products/': {
+      id: '/en/products/'
+      path: '/en/products'
+      fullPath: '/en/products/'
+      preLoaderRoute: typeof EnProductsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/products/tvalia': {
+      id: '/en/products/tvalia'
+      path: '/en/products/tvalia'
+      fullPath: '/en/products/tvalia'
+      preLoaderRoute: typeof EnProductsTvaliaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  ContactRoute: ContactRoute,
+  MentionsLegalesRoute: MentionsLegalesRoute,
+  NotreApprocheRoute: NotreApprocheRoute,
+  PolitiqueDeConfidentialiteRoute: PolitiqueDeConfidentialiteRoute,
+  ServicesRoute: ServicesRoute,
+  EnAboutRoute: EnAboutRoute,
+  EnApproachRoute: EnApproachRoute,
+  EnContactRoute: EnContactRoute,
+  EnLegalNoticeRoute: EnLegalNoticeRoute,
+  EnPrivacyPolicyRoute: EnPrivacyPolicyRoute,
+  EnServicesRoute: EnServicesRoute,
+  NosLogicielsTvaliaRoute: NosLogicielsTvaliaRoute,
+  EnIndexRoute: EnIndexRoute,
+  NosLogicielsIndexRoute: NosLogicielsIndexRoute,
+  EnProductsTvaliaRoute: EnProductsTvaliaRoute,
+  EnProductsIndexRoute: EnProductsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
