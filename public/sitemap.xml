@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://reseauprotect.ma/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/services</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/services"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/services"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/services"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/a-propos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/about"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/a-propos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/about"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/nos-logiciels</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/nos-logiciels"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/products"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en/products</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/nos-logiciels"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/products"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/nos-logiciels/tvalia</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/nos-logiciels/tvalia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/products/tvalia"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en/products/tvalia</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/nos-logiciels/tvalia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/products/tvalia"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/notre-approche</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/notre-approche"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/approach"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en/approach</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/notre-approche"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/approach"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/contact"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/contact"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/mentions-legales</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/legal-notice"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en/legal-notice</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/legal-notice"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/politique-de-confidentialite</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/politique-de-confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/privacy-policy"/>
+  </url>
+  <url>
+    <loc>https://reseauprotect.ma/en/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://reseauprotect.ma/politique-de-confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://reseauprotect.ma/en/privacy-policy"/>
+  </url>
+</urlset>
