@@ -3,6 +3,10 @@ export type Lang = "fr" | "en";
 
 export const SITE_URL = "https://reseauprotect.ma";
 
+// Web3Forms access keys are public by design: they only allow sending to the owner's inbox.
+export const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+export const WEB3FORMS_ACCESS_KEY = "59386c16-c822-471c-94f2-b1a0352218e7";
+
 export const company = {
   name: "RESEAU PROTECT",
   email: "contact@reseauprotect.ma",

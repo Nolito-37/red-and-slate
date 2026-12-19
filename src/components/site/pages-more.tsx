@@ -1,9 +1,9 @@
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import type { FormEvent } from "react";
 
 import { copy } from "@/content/copy";
 import { company, mailto, type Lang } from "@/content/site";
 
+import { ContactForm } from "./ContactForm";
 import { TvaliaDashboard } from "./TvaliaDashboard";
 import { ButtonAnchor, CheckList, Container, CtaBand, PageHero, Section, SectionHeading } from "./ui";
 
@@ -94,32 +94,9 @@ export function TvaliaPage({ lang }: { lang: Lang }) {
   );
 }
 
-const fieldClass =
-  "mt-2 block w-full rounded-md border border-input bg-card px-3 py-2.5 text-base text-foreground";
-
-function readField(data: FormData, name: string): string {
-  const value = data.get(name);
-  return typeof value === "string" ? value.trim() : "";
-}
-
 export function ContactPage({ lang }: { lang: Lang }) {
   const t = copy[lang].contact;
   const c = copy[lang].common;
-
-  // No server: the form builds an email in the visitor's own email app.
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const lines = [
-      readField(data, "message"),
-      "",
-      `${t.name}: ${readField(data, "name")}`,
-      `${t.emailField}: ${readField(data, "email")}`,
-      readField(data, "company"),
-      readField(data, "phone"),
-    ].filter((line, index) => index < 4 || line !== "");
-    window.location.href = mailto(readField(data, "subject"), lines.join("\n"));
-  }
 
   return (
     <>
@@ -163,46 +140,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             </div>
           </div>
 
-          <form onSubmit={handleSubmit} className="rounded-lg border bg-card p-6 sm:p-8">
-            <h2 className="text-2xl font-semibold">{t.formTitle}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{t.formHint}</p>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <label className="block text-sm font-medium">
-                {t.name}
-                <input name="name" type="text" required maxLength={100} autoComplete="name" className={fieldClass} />
-              </label>
-              <label className="block text-sm font-medium">
-                {t.company}
-                <input name="company" type="text" maxLength={100} autoComplete="organization" className={fieldClass} />
-              </label>
-              <label className="block text-sm font-medium">
-                {t.emailField}
-                <input name="email" type="email" required maxLength={255} autoComplete="email" className={fieldClass} />
-              </label>
-              <label className="block text-sm font-medium">
-                {t.phoneField}
-                <input name="phone" type="tel" maxLength={30} autoComplete="tel" className={fieldClass} />
-              </label>
-              <label className="block text-sm font-medium sm:col-span-2">
-                {t.subject}
-                <select name="subject" className={fieldClass}>
-                  {t.subjects.map((subject) => (
-                    <option key={subject}>{subject}</option>
-                  ))}
-                </select>
-              </label>
-              <label className="block text-sm font-medium sm:col-span-2">
-                {t.message}
-                <textarea name="message" required minLength={10} maxLength={2000} rows={6} className={fieldClass} />
-              </label>
-            </div>
-            <button
-              type="submit"
-              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-strong"
-            >
-              {t.submit}
-            </button>
-          </form>
+          <ContactForm lang={lang} />
         </div>
 
         <div className="mt-12">
@@ -211,6 +149,7 @@ export function ContactPage({ lang }: { lang: Lang }) {
             src="https://www.openstreetmap.org/export/embed.html?bbox=-7.75%2C33.50%2C-7.45%2C33.65&layer=mapnik"
             loading="lazy"
             referrerPolicy="no-referrer"
+            sandbox="allow-scripts"
             className="h-80 w-full rounded-lg border"
           />
           <p className="mt-2 text-sm text-muted-foreground">{t.mapCredit}</p>
