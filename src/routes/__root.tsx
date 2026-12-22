@@ -14,6 +14,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter } from "../components/site/SiteFooter";
+import { LiveBackground } from "../components/site/LiveBackground";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { copy } from "../content/copy";
 import { langFromPath, paths } from "../content/site";
@@ -22,7 +23,7 @@ function NotFoundComponent() {
   const lang = langFromPath(useLocation({ select: (location) => location.pathname }));
   const t = copy[lang].common;
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-grid px-4 py-24">
+    <div className="flex min-h-[60vh] items-center justify-center px-4 py-24">
       <div className="max-w-md text-center">
         <p className="eyebrow">404</p>
         <h1 className="mt-4 text-4xl font-semibold text-foreground">{t.notFoundTitle}</h1>
@@ -131,6 +132,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <LiveBackground />
       <SiteHeader />
       <main id="main">
         <Outlet />

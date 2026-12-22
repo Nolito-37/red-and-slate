@@ -10,18 +10,30 @@ function point(index: number, radius: number) {
 }
 
 export function NetworkVisual({ labels }: { labels: readonly string[] }) {
-  const nodes = labels.map((label, index) => ({ label, ...point(index, R), text: point(index, R + 34) }));
+  const nodes = labels.map((label, index) => ({ label, ...point(index, R), text: point(index, R + 26) }));
   const ring = nodes.map((node) => `${node.x.toFixed(1)},${node.y.toFixed(1)}`).join(" ");
 
   return (
-    <svg viewBox="0 0 480 430" role="img" aria-label={labels.join(", ")} className="h-auto w-full">
+    <svg viewBox="-50 0 580 430" role="img" aria-label={labels.join(", ")} className="h-auto w-full">
       <defs>
         <linearGradient id="shield-fill" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#FF4B57" />
           <stop offset="1" stopColor="#A3000E" />
         </linearGradient>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="26" />
+        </filter>
       </defs>
-      <circle cx={CX} cy={CY} r={R} fill="none" stroke="var(--border)" strokeDasharray="2 8" />
+      <circle
+        cx={CX}
+        cy={CY}
+        r={R}
+        fill="none"
+        stroke="var(--texte-secondaire)"
+        strokeDasharray="2 8"
+        className="animate-spin-slow"
+      />
+      <circle cx={CX} cy={CY} r={70} fill="var(--rouge)" className="animate-halo" filter="url(#soft)" />
       <circle cx={CX} cy={CY} r={86} fill="none" stroke="var(--border)" />
       <polygon points={ring} fill="none" stroke="var(--border)" />
       {nodes.map((node) => (
@@ -33,6 +45,22 @@ export function NetworkVisual({ labels }: { labels: readonly string[] }) {
           y2={node.y}
           stroke="var(--texte-secondaire)"
           strokeWidth="1"
+        />
+      ))}
+      {nodes.map((node, index) => (
+        <line
+          key={`packet-${node.label}`}
+          x1={CX}
+          y1={CY}
+          x2={node.x}
+          y2={node.y}
+          stroke="var(--rouge-clair)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray="14 150"
+          strokeDashoffset="14"
+          className="animate-packet"
+          style={{ animationDelay: `${index * 0.52}s` }}
         />
       ))}
       {nodes.map((node, index) => (
@@ -49,7 +77,7 @@ export function NetworkVisual({ labels }: { labels: readonly string[] }) {
           <text
             x={node.text.x}
             y={node.text.y + 4}
-            textAnchor="middle"
+            textAnchor={node.x < CX - 20 ? "end" : node.x > CX + 20 ? "start" : "middle"}
             fontSize="11"
             letterSpacing="1.6"
             fill="var(--muted-foreground)"

@@ -20,8 +20,9 @@ export function TvaliaPage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <div className="border-b bg-grid">
-        <Container className="grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2">
+      <div className="relative overflow-hidden border-b bg-grid">
+        <div aria-hidden="true" className="aurora" />
+        <Container className="relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2">
           <div>
             <p className="font-mono text-sm text-muted-foreground">{t.brand}</p>
             <h1 className="mt-4 text-4xl font-semibold text-balance sm:text-5xl">
@@ -52,7 +53,7 @@ export function TvaliaPage({ lang }: { lang: Lang }) {
         <SectionHeading eyebrow={t.howEyebrow} title={t.howTitle} />
         <ol className="mt-10 grid gap-6 lg:grid-cols-3">
           {t.steps.map((step, index) => (
-            <li key={step.title} className="rounded-lg border bg-card p-6">
+            <li key={step.title} className="reveal card-live rounded-lg border p-6">
               <p className="font-mono text-sm text-brand">0{index + 1}</p>
               <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{step.text}</p>

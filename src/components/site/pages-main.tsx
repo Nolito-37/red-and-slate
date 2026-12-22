@@ -33,37 +33,41 @@ export function HomePage({ lang }: { lang: Lang }) {
 
   return (
     <>
-      <div className="border-b bg-grid">
-        <Container className="grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+      <div className="relative overflow-hidden border-b bg-grid">
+        <div aria-hidden="true" className="aurora" />
+        <Container className="relative grid items-center gap-10 py-20 sm:py-28 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
           <div>
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h1 className="mt-4 text-4xl font-semibold text-balance uppercase sm:text-5xl lg:text-6xl">
+            <p className="eyebrow rise inline-flex items-center gap-3 rounded-full border px-4 py-2 backdrop-blur-sm">
+              <span aria-hidden="true" className="animate-node size-2 rounded-full bg-brand" />
+              {t.eyebrow}
+            </p>
+            <h1 className="mt-6 text-4xl font-semibold text-balance uppercase sm:text-5xl lg:text-7xl">
               {t.title}
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted-foreground">{t.lead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <p className="rise mt-6 max-w-xl text-lg text-muted-foreground [animation-delay:120ms]">{t.lead}</p>
+            <div className="rise mt-8 flex flex-wrap gap-3 [animation-delay:240ms]">
               <ButtonLink to={paths.services[lang]}>{c.exploreServices}</ButtonLink>
               <ButtonLink to={paths.contact[lang]} variant="outline">
                 {c.contactUs}
               </ButtonLink>
             </div>
-            <p className="mt-10 border-l-2 border-primary pl-4 font-mono text-sm text-muted-foreground">
+            <p className="rise mt-10 border-l-2 border-primary pl-4 font-mono text-sm text-muted-foreground [animation-delay:360ms]">
               {t.tagline}
             </p>
           </div>
-          <div className="mx-auto w-full max-w-md lg:max-w-none">
+          <div className="rise mx-auto w-full max-w-md [animation-delay:200ms] lg:max-w-none">
             <NetworkVisual labels={visualLabels[lang]} />
           </div>
         </Container>
       </div>
 
       <Section>
-        <h2 className="text-3xl font-semibold sm:text-4xl">{t.areasTitle}</h2>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-3">
+        <h2 className="reveal text-3xl font-semibold sm:text-4xl">{t.areasTitle}</h2>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
           {t.areas.map((area, index) => {
             const link = areaLinks[index];
             return (
-              <div key={area.title} className="bg-card p-7">
+              <div key={area.title} className="reveal card-live rounded-lg border p-7">
                 <p className="font-mono text-sm text-brand">0{index + 1}</p>
                 <h3 className="mt-4 text-xl font-semibold">{area.title}</h3>
                 <p className="mt-3 text-muted-foreground">{area.text}</p>
@@ -84,7 +88,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <SectionHeading eyebrow={t.servicesEyebrow} title={t.servicesTitle} lead={t.servicesLead} />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
-            <li key={service.id} className="rounded-lg border bg-card p-6">
+            <li key={service.id} className="reveal card-live rounded-lg border p-6">
               <h3 className="text-lg font-semibold">{service.title}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{service.text}</p>
             </li>
@@ -97,7 +101,7 @@ export function HomePage({ lang }: { lang: Lang }) {
 
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div>
+          <div className="reveal">
             <p className="eyebrow">{t.productEyebrow}</p>
             <h2 className="mt-3 text-3xl font-semibold text-balance sm:text-4xl">{t.productTitle}</h2>
             <p className="mt-4 text-lg text-muted-foreground">{t.productText}</p>
@@ -105,14 +109,14 @@ export function HomePage({ lang }: { lang: Lang }) {
               <ButtonLink to={paths.tvalia[lang]}>{t.productCta}</ButtonLink>
             </div>
           </div>
-          <div>
+          <div className="reveal">
             <TvaliaDashboard lang={lang} />
             <p className="mt-3 text-sm text-muted-foreground">{copy[lang].tvalia.demoNote}</p>
           </div>
         </div>
       </Section>
 
-      <Section className="surface-light">
+      <Section className="border-y">
         <SectionHeading eyebrow={t.valueEyebrow} title={t.valueTitle} lead={t.valueLead} />
         <CheckList items={t.values} className="mt-10 sm:grid-cols-2" />
       </Section>
@@ -121,7 +125,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <SectionHeading eyebrow={t.approachEyebrow} title={t.approachTitle} />
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step, index) => (
-            <li key={step.title} className="border-t-2 border-primary pt-4">
+            <li key={step.title} className="reveal border-t-2 border-primary pt-4">
               <p className="font-mono text-sm text-brand">0{index + 1}</p>
               <p className="mt-2 font-medium">{step.title}</p>
             </li>
@@ -192,7 +196,7 @@ export function AboutPage({ lang }: { lang: Lang }) {
         <h2 className="text-3xl font-semibold sm:text-4xl">{t.principlesTitle}</h2>
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {t.principles.map((principle) => (
-            <li key={principle.title} className="rounded-lg border bg-card p-6">
+            <li key={principle.title} className="reveal card-live rounded-lg border p-6">
               <h3 className="text-lg font-semibold">{principle.title}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{principle.text}</p>
             </li>
@@ -216,7 +220,7 @@ export function ApproachPage({ lang }: { lang: Lang }) {
       <Section className="surface-light">
         <ol className="grid max-w-3xl gap-8">
           {t.steps.map((step, index) => (
-            <li key={step.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-5">
+            <li key={step.title} className="reveal grid grid-cols-[auto_minmax(0,1fr)] gap-5">
               <span className="flex size-11 items-center justify-center rounded-md bg-primary font-mono text-sm font-medium text-primary-foreground">
                 0{index + 1}
               </span>
@@ -241,7 +245,7 @@ export function ProductsPage({ lang }: { lang: Lang }) {
       <Section className="surface-light">
         <ul className="grid gap-6 lg:grid-cols-2">
           {t.list.map((product) => (
-            <li key={product.name} className="rounded-lg border bg-card p-7">
+            <li key={product.name} className="reveal card-live rounded-lg border p-7">
               <p className="eyebrow">{product.category}</p>
               <h2 className="mt-3 text-3xl font-semibold">{product.name}</h2>
               <p className="mt-1 font-mono text-xs text-muted-foreground">{product.brand}</p>

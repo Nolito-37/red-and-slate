@@ -241,9 +241,13 @@
 /* Faint technical grid behind dark hero sections. */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(to bottom, transparent 55%, var(--background)),
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    48px 48px,
+    48px 48px;
 }
 
 @keyframes node-pulse {
@@ -279,4 +283,148 @@
   --ring: var(--rouge-clair);
   background-color: var(--background);
   color: var(--foreground);
+}
+
+/* ---- Motion and depth ---- */
+
+:root {
+  --shadow-glow: 0 18px 50px -18px color-mix(in oklab, var(--rouge) 65%, transparent);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-9rem, 6rem, 0) scale(1.25);
+  }
+}
+
+@keyframes packet {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: -150;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes halo {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.08);
+  }
+}
+
+/* Entrance for the top of a page. */
+@utility rise {
+  animation: rise-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Fades content in as it scrolls into view; stays plainly visible where unsupported. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+/* Soft red light drifting behind a hero. */
+@utility aurora {
+  position: absolute;
+  top: -18rem;
+  right: -12rem;
+  width: 44rem;
+  height: 44rem;
+  border-radius: 9999px;
+  pointer-events: none;
+  background-image: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--rouge) 34%, transparent),
+    transparent
+  );
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+/* Card that lets the background show through and lights up on hover. */
+@utility card-live {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in oklab, var(--card) 78%, transparent);
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background-image: var(--degrade);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--brand) 55%, transparent);
+    box-shadow: var(--shadow-glow);
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+@utility shadow-glow {
+  box-shadow: var(--shadow-glow);
+}
+
+@utility animate-packet {
+  animation: packet 2.6s linear infinite;
+}
+
+@utility animate-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-slow 70s linear infinite;
+}
+
+@utility animate-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: halo 4.5s ease-in-out infinite;
+}
+
+/* Dark band that lets the living background show through. */
+.surface-dark.surface-clear {
+  background-color: transparent;
 }
