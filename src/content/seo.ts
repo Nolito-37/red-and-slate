@@ -1,11 +1,18 @@
 import { SITE_URL, company, paths, type Lang, type PageKey } from "./site";
 
-const meta: Record<PageKey, Record<Lang, { title: string; description: string }>> = {
+/** Name search engines and share cards show for the site. */
+const SITE_NAME = "Reseau Protect";
+
+const meta: Record<
+  PageKey,
+  Record<Lang, { title: string; description: string; ogTitle?: string }>
+> = {
   home: {
     fr: {
-      title: "RESEAU PROTECT — Support informatique et sécurité des infrastructures à Casablanca",
+      title: "Reseau Protect | Réseaux et informatique à Casablanca",
       description:
-        "RESEAU PROTECT accompagne les entreprises à Casablanca : support informatique, administration systèmes, réseaux, sécurité et logiciels métier comme TVALIA.",
+        "Reseau Protect à Casablanca : réseaux, administration système et réparation de PC. WhatsApp 0632763804.",
+      ogTitle: SITE_NAME,
     },
     en: {
       title: "RESEAU PROTECT — IT support and infrastructure security in Casablanca",
@@ -109,40 +116,48 @@ const meta: Record<PageKey, Record<Lang, { title: string; description: string }>
   },
 };
 
-const businessJsonLd = {
+/** WebSite and Organization data for the homepage, as supplied by the owner. */
+const siteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: company.name,
-      url: SITE_URL,
-      logo: `${SITE_URL}/icon-512.png`,
-      email: company.email,
-      telephone: "+212775991326",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      alternateName: ["ReseauProtect", "Réseau Protect", "reseauprotect.ma"],
+      url: "https://reseauprotect.ma/",
     },
     {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#business`,
-      name: company.name,
-      url: SITE_URL,
-      image: `${SITE_URL}/og-image.png`,
-      email: company.email,
-      telephone: "+212775991326",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Casablanca",
-        addressCountry: "MA",
-      },
-      areaServed: "MA",
-      parentOrganization: { "@id": `${SITE_URL}/#organization` },
+      "@type": "Organization",
+      name: SITE_NAME,
+      alternateName: "ReseauProtect",
+      url: "https://reseauprotect.ma/",
+      email: "reseauprotect@gmail.com",
+      telephone: "+212632763804",
+      address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
     },
   ],
 };
 
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${SITE_URL}/#business`,
+  name: company.name,
+  url: SITE_URL,
+  image: `${SITE_URL}/og-image.png`,
+  email: company.email,
+  telephone: "+212775991326",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Casablanca",
+    addressCountry: "MA",
+  },
+  areaServed: "MA",
+};
+
 /** Head tags for one page in one language: unique title and description, canonical, hreflang, share tags. */
 export function pageHead(page: PageKey, lang: Lang) {
-  const { title, description } = meta[page][lang];
+  const { title, description, ogTitle } = meta[page][lang];
   const url = `${SITE_URL}${paths[page][lang]}`;
   const image = `${SITE_URL}/og-image.png`;
   const withBusiness = page === "home" || page === "contact";
@@ -151,11 +166,11 @@ export function pageHead(page: PageKey, lang: Lang) {
     meta: [
       { title },
       { name: "description", content: description },
-      { property: "og:title", content: title },
+      { property: "og:title", content: ogTitle ?? title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
-      { property: "og:site_name", content: company.name },
+      { property: "og:site_name", content: SITE_NAME },
       { property: "og:locale", content: lang === "fr" ? "fr_MA" : "en_US" },
       { property: "og:image", content: image },
       { property: "og:image:width", content: "1200" },
@@ -171,8 +186,13 @@ export function pageHead(page: PageKey, lang: Lang) {
       { rel: "alternate", hrefLang: "en", href: `${SITE_URL}${paths[page].en}` },
       { rel: "alternate", hrefLang: "x-default", href: `${SITE_URL}${paths[page].fr}` },
     ],
-    scripts: withBusiness
-      ? [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd) }]
-      : [],
+    scripts: [
+      ...(page === "home"
+        ? [{ type: "application/ld+json", children: JSON.stringify(siteJsonLd) }]
+        : []),
+      ...(withBusiness
+        ? [{ type: "application/ld+json", children: JSON.stringify(businessJsonLd) }]
+        : []),
+    ],
   };
 }
