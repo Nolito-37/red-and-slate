@@ -152,8 +152,8 @@ export function CtaBand({ lang }: { lang: Lang }) {
           </div>
           <div className="flex flex-wrap gap-3">
             <ButtonLink to={paths.contact[lang]}>{t.contactUs}</ButtonLink>
-            <ButtonAnchor href="tel:+212775991326" variant="outline">
-              +212 775-991326
+            <ButtonAnchor href="tel:+212632763804" variant="outline">
+              +212 632-763804
             </ButtonAnchor>
           </div>
         </div>

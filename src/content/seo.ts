@@ -146,7 +146,7 @@ const businessJsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/og-image.png`,
   email: company.email,
-  telephone: "+212775991326",
+  telephone: "+212632763804",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Casablanca",

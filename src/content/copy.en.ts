@@ -367,7 +367,7 @@ export const en: Copy = {
     whatsappText: "Message us on WhatsApp",
     locationLabel: "Location",
     formTitle: "Send a message",
-    formHint: "Your message is sent to contact@reseauprotect.ma.",
+    formHint: "Your message is sent to reseauprotect@gmail.com.",
     name: "Name",
     company: "Company (optional)",
     emailField: "Email",
@@ -383,7 +383,7 @@ export const en: Copy = {
       message: "Please write your message (at least 10 characters).",
     },
     sent: "Thank you, your message has been sent.",
-    failed: "The message could not be sent. Please try again or write to us directly at contact@reseauprotect.ma.",
+    failed: "The message could not be sent. Please try again or write to us directly at reseauprotect@gmail.com.",
     mapTitle: "Map of Casablanca",
     mapCredit: "Map © OpenStreetMap contributors",
   },
@@ -395,7 +395,7 @@ export const en: Copy = {
         heading: "Website publisher",
         paragraphs: [
           "The reseauprotect.ma website is published by RESEAU PROTECT, an IT services company established in Casablanca, Morocco.",
-          "Email: contact@reseauprotect.ma — Telephone: +212 775-991326.",
+          "Email: reseauprotect@gmail.com — Telephone: +212 632-763804.",
         ],
       },
       {
@@ -417,19 +417,19 @@ export const en: Copy = {
           "The figures shown in the TVALIA preview are demonstration data.",
         ],
       },
-      { heading: "Contact", paragraphs: ["For any question about the website: contact@reseauprotect.ma."] },
+      { heading: "Contact", paragraphs: ["For any question about the website: reseauprotect@gmail.com."] },
     ],
   },
   privacy: {
     eyebrow: "Personal data",
     title: "Privacy policy",
     sections: [
-      { heading: "Data controller", paragraphs: ["RESEAU PROTECT, Casablanca, Morocco — contact@reseauprotect.ma."] },
+      { heading: "Data controller", paragraphs: ["RESEAU PROTECT, Casablanca, Morocco — reseauprotect@gmail.com."] },
       {
         heading: "Data you send us",
         paragraphs: [
           "When you contact us by email, telephone, WhatsApp or through the contact form, we receive the information you choose to give us: name, company, email, telephone and the content of your message.",
-          "The contact form sends your message through Web3Forms, a third-party service that forwards it to us by email at contact@reseauprotect.ma.",
+          "The contact form sends your message through Web3Forms, a third-party service that forwards it to us by email at reseauprotect@gmail.com.",
         ],
       },
       {
@@ -449,7 +449,7 @@ export const en: Copy = {
         heading: "Your rights",
         paragraphs: [
           "Under Moroccan law no. 09-08 on the protection of individuals with regard to the processing of personal data, you have the right to access, correct and object to the processing of your data.",
-          "To exercise these rights, write to contact@reseauprotect.ma.",
+          "To exercise these rights, write to reseauprotect@gmail.com.",
         ],
       },
     ],

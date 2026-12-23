@@ -9,10 +9,10 @@ export const WEB3FORMS_ACCESS_KEY = "59386c16-c822-471c-94f2-b1a0352218e7";
 
 export const company = {
   name: "RESEAU PROTECT",
-  email: "contact@reseauprotect.ma",
-  phoneDisplay: "+212 775-991326",
-  phoneHref: "tel:+212775991326",
-  whatsappHref: "https://wa.me/212775991326",
+  email: "reseauprotect@gmail.com",
+  phoneDisplay: "+212 632-763804",
+  phoneHref: "tel:+212632763804",
+  whatsappHref: "https://wa.me/212632763804",
   city: "Casablanca",
 } as const;
 
