@@ -377,7 +377,7 @@ export const fr = {
     whatsappText: "Écrire sur WhatsApp",
     locationLabel: "Localisation",
     formTitle: "Envoyer un message",
-    formHint: "Votre message est transmis à reseauprotect@gmail.com.",
+    formHint: "Votre message est transmis à contact@reseauprotect.ma.",
     name: "Nom",
     company: "Société (facultatif)",
     emailField: "E-mail",
@@ -393,7 +393,7 @@ export const fr = {
       message: "Écrivez votre message (10 caractères minimum).",
     },
     sent: "Merci, votre message a bien été envoyé.",
-    failed: "Le message n'a pas pu être envoyé. Réessayez ou écrivez-nous directement à reseauprotect@gmail.com.",
+    failed: "Le message n'a pas pu être envoyé. Réessayez ou écrivez-nous directement à contact@reseauprotect.ma.",
     mapTitle: "Carte de Casablanca",
     mapCredit: "Carte © contributeurs OpenStreetMap",
   },
@@ -405,7 +405,7 @@ export const fr = {
         heading: "Éditeur du site",
         paragraphs: [
           "Le site reseauprotect.ma est édité par RESEAU PROTECT, société de services informatiques établie à Casablanca, Maroc.",
-          "E-mail : reseauprotect@gmail.com — Téléphone : +212 632-763804.",
+          "E-mail : contact@reseauprotect.ma — Téléphone : +212 775-991326.",
         ],
       },
       {
@@ -429,7 +429,7 @@ export const fr = {
       },
       {
         heading: "Contact",
-        paragraphs: ["Pour toute question relative au site : reseauprotect@gmail.com."],
+        paragraphs: ["Pour toute question relative au site : contact@reseauprotect.ma."],
       },
     ],
   },
@@ -440,14 +440,14 @@ export const fr = {
       {
         heading: "Responsable du traitement",
         paragraphs: [
-          "RESEAU PROTECT, Casablanca, Maroc — reseauprotect@gmail.com.",
+          "RESEAU PROTECT, Casablanca, Maroc — contact@reseauprotect.ma.",
         ],
       },
       {
         heading: "Données que vous nous transmettez",
         paragraphs: [
           "Lorsque vous nous écrivez par e-mail, par téléphone, par WhatsApp ou via le formulaire de contact, nous recevons les informations que vous choisissez de nous donner : nom, société, e-mail, téléphone et contenu de votre message.",
-          "Le formulaire de contact transmet votre message via Web3Forms, un service tiers qui nous le fait suivre par e-mail à reseauprotect@gmail.com.",
+          "Le formulaire de contact transmet votre message via Web3Forms, un service tiers qui nous le fait suivre par e-mail à contact@reseauprotect.ma.",
         ],
       },
       {
@@ -467,7 +467,7 @@ export const fr = {
         heading: "Vos droits",
         paragraphs: [
           "Conformément à la loi marocaine n° 09-08 relative à la protection des personnes physiques à l'égard du traitement des données à caractère personnel, vous disposez d'un droit d'accès, de rectification et d'opposition sur vos données.",
-          "Pour exercer ces droits, écrivez à reseauprotect@gmail.com.",
+          "Pour exercer ces droits, écrivez à contact@reseauprotect.ma.",
         ],
       },
     ],

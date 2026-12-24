@@ -11,7 +11,7 @@ const meta: Record<
     fr: {
       title: "Reseau Protect | Réseaux et informatique à Casablanca",
       description:
-        "Reseau Protect à Casablanca : réseaux, administration système et réparation de PC. WhatsApp 0632763804.",
+        "Reseau Protect à Casablanca : réseaux, administration système et réparation de PC. WhatsApp 0775991326.",
       ogTitle: SITE_NAME,
     },
     en: {
@@ -131,8 +131,8 @@ const siteJsonLd = {
       name: SITE_NAME,
       alternateName: "ReseauProtect",
       url: "https://reseauprotect.ma/",
-      email: "reseauprotect@gmail.com",
-      telephone: "+212632763804",
+      email: "contact@reseauprotect.ma",
+      telephone: "+212775991326",
       address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
     },
   ],
@@ -146,7 +146,7 @@ const businessJsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/og-image.png`,
   email: company.email,
-  telephone: "+212632763804",
+  telephone: "+212775991326",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Casablanca",
